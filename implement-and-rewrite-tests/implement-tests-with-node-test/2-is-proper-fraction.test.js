@@ -27,6 +27,6 @@ test("Basic proper fraction", () => {
   assert.equal(isProperFraction(0, 0), false);
 })
 
-test("Basic proper fraction", () => {
-  assert.equal(isProperFraction(-1, 1), true);
+test("A negative fraction with equal numerator and denominator magnitudes is not proper", () => {
+  assert.equal(isProperFraction(-1, 1), false);
 })
