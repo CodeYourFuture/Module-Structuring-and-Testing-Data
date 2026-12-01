@@ -25,4 +25,29 @@
 
 export function getCardValue(card) {
   // TODO: Implement this function
+  const validSuits = ["♠", "♥", "♦", "♣"];
+  // Get the suit (last character) and rank (everything before it)
+  const suit = card.slice(-1);
+  const rank = card.slice(0, -1);
+  console.log(suit, rank);
+
+  // Check that the suit is valid
+  if (!validSuits.includes(suit)) {
+    throw new Error("Invalid card");
+  }
+  // Ace
+  if (rank === "A") {
+    return 11;
+  }
+  //face cards
+  if (rank === "J" || rank === "Q" || rank === "K") {
+    return 10;
+  }
+  //Number cards
+
+  if (Number(rank) >= 2 && Number(rank) <= 10) {
+    return Number(rank);
+  }
+  //else throw and error
+  throw new Error("Invalid card");
 }
